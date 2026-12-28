@@ -28,6 +28,18 @@ the screen to put it to sleep or wake it.
 
 The first start downloads the speech model. Requests use your Claude plan.
 
+## If something does not work
+
+Read `jarvis.log` first: it shows what was heard, what was answered, and why a call was ignored.
+
+| What happens | Try |
+|---|---|
+| It answers videos or other people | Raise `agree_threshold` a little, such as 0.2 |
+| It misses you when you are far away | Lower `speech_threshold`, and check that `microphone` names the right device |
+| "Hey Jarvis, stop" is not heard while it talks | Lower `interrupt_threshold`, such as 0.2 |
+| A Bluetooth speaker turns itself off | Set `speaker` to its name and `keep_speaker_awake_minutes` to 5 |
+| The sound cuts in and out | See whether another program is using most of the processor |
+
 ## Tests
 
 `py -3.12 test_hey_claude.py --timers` runs one part; the top of the file lists the others. They are silent, except `--aloud`.
