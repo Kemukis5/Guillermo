@@ -1,0 +1,13 @@
+# What it heard and said, your settings, and notes about your sessions
+*.log
+config.json
+state.json
+test_state.json
+timers.json
+turned-down.json
+face.json
+assistant-chat/
+.claude/
+# Made by make_voice.py; too big for GitHub
+voice/
+__pycache__/
